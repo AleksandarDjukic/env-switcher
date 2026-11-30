@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Env Switcher Settings</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Env Switcher</h1>
+      <p class="lead">
+        A group is a set of origins that serve the same app. On any page from a group you can jump
+        to the same path on another origin in that group. The order of environments sets the order
+        in the popup and for the "next environment" shortcut.
+      </p>
+    </header>
+
+    <section>
+      <h2>Environment groups</h2>
+      <div id="groups"></div>
+      <button id="add-group" class="btn" type="button">+ Add group</button>
+    </section>
+
+    <section>
+      <h2>Behavior</h2>
+      <label class="check">
+        <input id="open-in-new-tab" type="checkbox">
+        Always open in a new tab
+      </label>
+      <p class="hint">In the popup, Cmd/Ctrl-click or middle-click always opens a new tab. Links from the right-click menu always open in a new tab.</p>
+    </section>
+
+    <section>
+      <h2>Keyboard shortcuts</h2>
+      <ul id="shortcuts" class="shortcuts"></ul>
+      <p class="hint">"Open on Local" and "Open on Staging" go to the environment with that label in the current page's group.</p>
+      <button id="edit-shortcuts" class="btn" type="button">Change shortcuts</button>
+    </section>
+
+    <section>
+      <h2>Backup</h2>
+      <p class="hint">Export the settings as JSON to share them with your team. An import replaces the form; nothing is stored until you click Save.</p>
+      <div class="row">
+        <button id="export" class="btn" type="button">Export JSON</button>
+        <button id="import" class="btn" type="button">Import JSON</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+        <button id="reset" class="btn ghost danger" type="button">Remove all groups</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="savebar">
+    <div class="savebar-inner">
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <button id="save" class="btn primary" type="button">Save</button>
+    </div>
+  </footer>
+</body>
+</html>

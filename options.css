@@ -1,0 +1,109 @@
+body { font-size: 14px; padding-bottom: 96px; }
+
+.page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+h1 { margin: 0 0 8px; font-size: 22px; }
+h2 { margin: 0 0 12px; font-size: 15px; }
+
+.lead, .hint { margin: 0 0 12px; color: var(--muted); }
+.hint { font-size: 13px; }
+
+section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Groups */
+
+.group {
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.group-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.input:focus { border-color: var(--accent); outline: 2px solid var(--accent-soft); }
+.input.group-name { font-weight: 600; }
+.input.mono { font-family: var(--mono); font-size: 12px; }
+
+.env-grid {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) minmax(180px, 3fr) 64px auto;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.env-grid .col-head { color: var(--muted); font-size: 12px; }
+
+.env-actions { display: flex; }
+.icon-btn { padding: 4px 7px; }
+
+@media (max-width: 560px) {
+  .env-grid { grid-template-columns: 1fr 64px; }
+  .env-grid .col-head { display: none; }
+  .env-grid .origin { grid-column: 1 / -1; }
+  .env-grid .env-actions { grid-column: 1 / -1; justify-content: flex-end; }
+}
+
+/* Behavior & shortcuts */
+
+.check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+
+.shortcuts {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.shortcuts li { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 420px; }
+.shortcuts .unset { color: var(--muted); font-size: 12px; }
+
+/* Save bar */
+
+.savebar {
+  position: fixed;
+  inset: auto 0 0 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.savebar-inner {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 12px 16px;
+}
+
+.status { min-width: 0; font-size: 13px; }
+.status ul { margin: 4px 0 0; padding-left: 18px; }
+.status.ok { color: var(--ok); }
+.status.warn { color: var(--warn); }
+.status.error { color: var(--danger); }
+.status.info { color: var(--muted); }
+.status { max-height: 30vh; overflow: auto; }

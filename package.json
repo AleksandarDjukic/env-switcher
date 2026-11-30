@@ -1,0 +1,10 @@
+{
+  "name": "env-switcher",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Brave/Chrome extension: open the same page on another environment.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

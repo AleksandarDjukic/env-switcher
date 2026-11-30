@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Env Switcher",
+  "version": "0.1.0",
+  "description": "Open the same page on another environment (localhost, staging...), keeping the path, query and hash.",
+  "permissions": ["activeTab", "storage", "contextMenus"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Env Switcher",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" }
+  },
+  "options_page": "options.html",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "commands": {
+    "_execute_action": {
+      "description": "Open the popup"
+    },
+    "toggle-env": {
+      "suggested_key": { "default": "Alt+Shift+L" },
+      "description": "Switch to the next environment"
+    },
+    "open-local": {
+      "description": "Open on Local"
+    },
+    "open-staging": {
+      "description": "Open on Staging"
+    }
+  }
+}

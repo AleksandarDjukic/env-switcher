@@ -1,0 +1,100 @@
+body { width: 320px; }
+
+#app {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.group-name { font-size: 14px; font-weight: 600; }
+
+.tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 600 11px var(--mono);
+}
+
+.path {
+  margin-top: -6px;
+  overflow: hidden;
+  color: var(--muted);
+  font: 11px var(--mono);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.envs {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.env {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "key label note" "key host note";
+  column-gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+}
+.env > * { min-width: 0; }
+.env:hover:not(:disabled), .env:focus-visible {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+  outline: none;
+}
+.env:disabled { background: transparent; cursor: default; }
+.env:disabled .label, .env:disabled .host { opacity: .6; }
+
+.key {
+  grid-area: key;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--muted);
+  font: 600 11px var(--mono);
+}
+.label { grid-area: label; font-weight: 600; }
+.host {
+  grid-area: host;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.note { grid-area: note; align-self: center; color: var(--muted); font-size: 11px; }
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.empty-title { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.empty-hint { margin: 0; color: var(--muted); }
