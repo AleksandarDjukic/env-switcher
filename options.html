@@ -42,13 +42,28 @@
     </section>
 
     <section>
-      <h2>Backup</h2>
-      <p class="hint">Export the settings as JSON to share them with your team. An import replaces the form; nothing is stored until you click Save.</p>
+      <h2>Share &amp; backup</h2>
+      <p class="hint">
+        Copy the settings as JSON and send them to a teammate, who adds them with Paste JSON.
+        A JSON file works the same way. Nothing is stored until you click Save.
+      </p>
       <div class="row">
-        <button id="export" class="btn" type="button">Export JSON</button>
-        <button id="import" class="btn" type="button">Import JSON</button>
+        <button id="copy" class="btn" type="button">Copy JSON</button>
+        <button id="paste" class="btn" type="button">Paste JSON</button>
+        <button id="export" class="btn" type="button">Export file</button>
+        <button id="import" class="btn" type="button">Import file</button>
         <input id="import-file" type="file" accept="application/json,.json" hidden>
         <button id="reset" class="btn ghost danger" type="button">Remove all groups</button>
+      </div>
+      <div id="paste-panel" class="paste" hidden>
+        <textarea id="paste-text" class="input mono" rows="12" spellcheck="false"
+          aria-label="Settings JSON" placeholder='{ "groups": [ { "name": "My app", "envs": [ ... ] } ] }'></textarea>
+        <p class="hint">Accepts a full export, a list of groups or a single group. ⌘/Ctrl+Enter adds the groups.</p>
+        <div class="row">
+          <button id="paste-add" class="btn primary" type="button">Add groups</button>
+          <button id="paste-replace" class="btn" type="button">Replace all groups</button>
+          <button id="paste-cancel" class="btn ghost" type="button">Cancel</button>
+        </div>
       </div>
     </section>
   </main>

@@ -24,7 +24,33 @@ The extension starts with no environments. The settings page opens on first inst
 2. For every environment, enter a label (e.g. `Local`), the origin (protocol, host and port, e.g. `http://localhost:3000`) and an optional short tag of up to 4 characters.
 3. Click **Save**.
 
-A **group** is a set of origins that serve the same app. The order of environments sets the popup order and the cycle for the "next environment" shortcut. Settings are stored in `chrome.storage.sync`; use **Export JSON** / **Import JSON** to share them.
+A **group** is a set of origins that serve the same app. The order of environments sets the popup order and the cycle for the "next environment" shortcut. Settings are stored in `chrome.storage.sync`.
+
+### Share settings as JSON
+
+Instead of filling in the form, you can paste JSON under **Share & backup**:
+
+- **Copy JSON** copies your settings to the clipboard, ready to send to a teammate.
+- **Paste JSON** opens a box for JSON you received. **Add groups** appends them to yours; **Replace all groups** swaps yours out.
+- **Export file** / **Import file** do the same with a `.json` file. An import replaces all groups.
+
+Nothing is stored until you click **Save**. The box accepts a full export, a list of groups, or a single group:
+
+```json
+{
+  "groups": [
+    {
+      "name": "My Blog",
+      "envs": [
+        { "label": "Local", "origin": "http://localhost:3000", "short": "LOC" },
+        { "label": "Staging", "origin": "https://staging.example.com", "short": "STG" }
+      ]
+    }
+  ]
+}
+```
+
+`short` (the tag, up to 4 characters) is optional. A full export also has `"openInNewTab": true|false`.
 
 ## Use
 

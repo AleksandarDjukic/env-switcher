@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { findEnvByLabel, findGroup, matchPattern, nextEnv, normalizeOrigin, rewriteUrl } from '../lib/url.js';
-import { validateConfig } from '../lib/validate.js';
+import { parseConfigJson, validateConfig } from '../lib/validate.js';
 import { DEFAULT_CONFIG } from '../lib/config.js';
 
 const STAGING = 'https://staging.example.com';
@@ -152,4 +152,46 @@ test('validateConfig warns when an origin is in two groups', () => {
 test('validateConfig accepts an empty config, so all groups can be removed', () => {
   assert.deepEqual(validateConfig({ groups: [] }).errors, []);
   assert.deepEqual(validateConfig(null).errors, []);
+});
+
+test('parseConfigJson reads a full export', () => {
+  const parsed = parseConfigJson(JSON.stringify({ groups, openInNewTab: true }));
+  assert.deepEqual(parsed.groups, groups);
+  assert.equal(parsed.openInNewTab, true);
+});
+
+test('parseConfigJson accepts a list of groups or a single group', () => {
+  assert.deepEqual(parseConfigJson(JSON.stringify(groups)).groups, groups);
+  assert.deepEqual(parseConfigJson(JSON.stringify(groups[0])).groups, groups);
+});
+
+test('parseConfigJson leaves openInNewTab undefined when the JSON has none', () => {
+  assert.equal(parseConfigJson(JSON.stringify({ groups })).openInNewTab, undefined);
+});
+
+test('parseConfigJson fills in missing fields as empty strings', () => {
+  const { groups: [group] } = parseConfigJson('{"groups":[{"name":"A","envs":[{"origin":"http://localhost:3000"}]}]}');
+  assert.deepEqual(group.envs[0], { label: '', origin: 'http://localhost:3000', short: '' });
+});
+
+test('parseConfigJson rejects invalid JSON and JSON without groups', () => {
+  assert.throws(() => parseConfigJson('{ groups: [ }'), /isn't valid JSON/);
+  assert.throws(() => parseConfigJson('{"foo": 1}'), /"groups" list/);
+  assert.throws(() => parseConfigJson('42'), /"groups" list/);
+  assert.throws(() => parseConfigJson('null'), /"groups" list/);
+});
+
+test('validateConfig warns when the same group is added twice', () => {
+  const { errors, warnings } = validateConfig({ groups: [groups[0], groups[0]] });
+  assert.deepEqual(errors, []);
+  assert.equal(warnings.length, 2);
+  assert.match(warnings[0], /two groups named "Test app"/);
+});
+
+test('an origin repeated inside one group is an error, not also a warning', () => {
+  const { errors, warnings } = validateConfig({
+    groups: [{ name: 'A', envs: [{ label: 'Local', origin: LOCAL }, { label: 'Again', origin: LOCAL }] }],
+  });
+  assert.equal(errors.length, 1);
+  assert.deepEqual(warnings, []);
 });

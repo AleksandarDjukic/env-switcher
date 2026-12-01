@@ -1,5 +1,5 @@
 import { DEFAULT_CONFIG, loadConfig, onConfigChanged, saveConfig } from './lib/config.js';
-import { coerceConfig, validateConfig } from './lib/validate.js';
+import { coerceConfig, parseConfigJson, validateConfig } from './lib/validate.js';
 import { el } from './lib/dom.js';
 
 const $ = id => document.getElementById(id);
@@ -160,8 +160,84 @@ $('edit-shortcuts').addEventListener('click', () => {
 // Shortcuts are edited on another page; refresh the list when the user comes back.
 window.addEventListener('focus', renderShortcuts);
 
+const configJson = () => JSON.stringify(state, null, 2) + '\n';
+
+/**
+ * Loads settings from JSON text into the form. "replace" swaps out all groups
+ * (and the new-tab setting, if the JSON has one); "add" appends the groups.
+ * Returns false when the text can't be read.
+ */
+function loadJson(text, mode) {
+  let imported;
+  try {
+    imported = parseConfigJson(text);
+  } catch (error) {
+    showStatus(`Import failed: ${error.message}`, 'error');
+    return false;
+  }
+
+  if (mode === 'replace') {
+    state.groups = imported.groups;
+    if (imported.openInNewTab !== undefined) state.openInNewTab = imported.openInNewTab;
+  } else {
+    state.groups.push(...imported.groups);
+  }
+  dirty = true;
+  render();
+
+  const count = imported.groups.length;
+  const done = `${mode === 'replace' ? 'Loaded' : 'Added'} ${count} group${count === 1 ? '' : 's'}.`;
+  const { errors, warnings } = validateConfig(state);
+  if (errors.length) showStatus([`${done} Fix these before saving:`, ...errors], 'error');
+  else if (warnings.length) showStatus([`${done} Review and click Save. Warnings:`, ...warnings], 'warn');
+  else showStatus(`${done} Review and click Save.`, 'info');
+  return true;
+}
+
+$('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(configJson());
+    showStatus(dirty
+      ? 'Copied, including unsaved changes.'
+      : 'Copied. Send it to a teammate, who adds it with Paste JSON.', 'ok');
+  } catch (error) {
+    showStatus(`Couldn't copy: ${error.message}`, 'error');
+  }
+});
+
+const pastePanel = $('paste-panel');
+const pasteText = $('paste-text');
+
+function closePaste() {
+  pastePanel.hidden = true;
+  pasteText.value = '';
+}
+
+function applyPaste(mode) {
+  if (!pasteText.value.trim()) {
+    showStatus('Paste the JSON into the box first.', 'error');
+    pasteText.focus();
+    return;
+  }
+  if (mode === 'replace' && state.groups.length
+    && !confirm('Replace all groups in the form with the pasted ones?')) return;
+  if (loadJson(pasteText.value, mode)) closePaste();
+}
+
+$('paste').addEventListener('click', () => {
+  pastePanel.hidden = false;
+  pasteText.focus();
+});
+$('paste-add').addEventListener('click', () => applyPaste('add'));
+$('paste-replace').addEventListener('click', () => applyPaste('replace'));
+$('paste-cancel').addEventListener('click', closePaste);
+pasteText.addEventListener('keydown', event => {
+  if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') applyPaste('add');
+  if (event.key === 'Escape') closePaste();
+});
+
 $('export').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(state, null, 2) + '\n'], { type: 'application/json' });
+  const blob = new Blob([configJson()], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   el('a', { href: url, download: 'env-switcher-config.json' }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -171,17 +247,7 @@ $('import').addEventListener('click', () => $('import-file').click());
 $('import-file').addEventListener('change', async event => {
   const [file] = event.target.files;
   event.target.value = '';
-  if (!file) return;
-  try {
-    const parsed = JSON.parse(await file.text());
-    if (!Array.isArray(parsed?.groups)) throw new Error('the file has no "groups" list.');
-    state = coerceConfig(parsed);
-    render();
-    dirty = true;
-    showStatus('Imported. Review the groups and click Save.', 'info');
-  } catch (error) {
-    showStatus(`Import failed: ${error.message}`, 'error');
-  }
+  if (file) loadJson(await file.text(), 'replace');
 });
 
 $('reset').addEventListener('click', () => {

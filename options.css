@@ -82,6 +82,18 @@ section {
 .shortcuts li { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 420px; }
 .shortcuts .unset { color: var(--muted); font-size: 12px; }
 
+/* Share & backup */
+
+.paste { display: grid; gap: 8px; margin-top: 12px; }
+.paste[hidden] { display: none; }
+.paste .hint { margin: 0; }
+textarea.input {
+  min-height: 180px;
+  resize: vertical;
+  color: inherit;
+  font: 12px/1.5 var(--mono);
+}
+
 /* Save bar */
 
 .savebar {
